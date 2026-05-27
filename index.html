@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Muhammad Ammar Chawala | Homeopathy Clinic Management System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 100 100" class="m-leaf-svg">
+                        <!-- M shape in premium navy dark slate -->
+                        <path d="M 22,75 L 22,25 L 50,58 L 78,25 L 78,75" stroke="#0f172a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <!-- Elegant blue leaf icon accent -->
+                        <path d="M 50,32 C 64,12 85,22 85,45 C 85,70 60,78 50,72 C 40,78 15,70 15,45 C 15,22 36,12 50,32 Z" fill="#0284c7" fill-opacity="0.15" stroke="#0284c7" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M 50,72 L 50,35" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-m">M</span><span class="brand-leaf">Leaf</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item" data-tab="overview" id="btn-tab-overview">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="appointments" id="btn-tab-appointments">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Appointments</span>
+                </button>
+                <button class="nav-item" data-tab="patients" id="btn-tab-patients">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Patients</span>
+                </button>
+                <button class="nav-item active" data-tab="inventory" id="btn-tab-inventory">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    <span>Medicine Inventory</span>
+                </button>
+                <button class="nav-item" data-tab="visits" id="btn-tab-visits">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>Patient Records</span>
+                </button>
+                <button class="nav-item" data-tab="reports" id="btn-tab-reports">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Reports</span>
+                </button>
+                <button class="nav-item" data-tab="settings" id="btn-tab-settings">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h2 id="header-practice-name">Dr. Muhammad Ammar Chawala</h2>
+                    <p class="text-secondary" id="header-practice-specialty">Homeopathy Clinic</p>
+                </div>
+                
+                <div class="header-actions">
+                    <!-- Global Patient Search acting as the timeline selector -->
+                    <div class="search-bar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="global-search" placeholder="Search patients..." autocomplete="off">
+                        <div id="search-dropdown" class="search-results-dropdown hidden"></div>
+                    </div>
+                    
+                    <!-- Top Action Utilities -->
+                    <div class="header-utilities">
+                        <button class="util-btn" title="Help Desk">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </button>
+                        <button class="util-btn alert-badge" title="Notifications Hub">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                            <span class="badge-dot"></span>
+                        </button>
+                    </div>
+
+                    <!-- Profile Info -->
+                    <div class="doctor-profile-header">
+                        <div class="doctor-avatar-circle">
+                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=80&q=80" alt="Dr. Ammar Chawala">
+                        </div>
+                        <div class="profile-details-text">
+                            <h4 id="header-profile-name">Dr. Muhammad Ammar Chawala</h4>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- TAB PANELS CONTAINER -->
+            <div class="tab-panels-container">
+                
+                <!-- 1. DASHBOARD Tab Panel -->
+                <section id="panel-overview" class="tab-panel">
+                    <!-- KPI Cards Row -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-blue">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                            </div>
+                            <div class="kpi-data">
+                                <span class="kpi-value" id="dash-kpi-patients">-</span>
+                                <span class="kpi-label">Registered Patients</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-green">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                            <div class="kpi-data">
+                                <span class="kpi-value" id="dash-kpi-visits">-</span>
+                                <span class="kpi-label">Cumulative Consults</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <div class="kpi-data">
+                                <span class="kpi-value" id="dash-kpi-remedies">-</span>
+                                <span class="kpi-label">Unique Remedies</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-orange">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            </div>
+                            <div class="kpi-data">
+                                <span class="kpi-value" id="dash-kpi-low-stock">-</span>
+                                <span class="kpi-label">Low Stock Alerts</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Split Dashboard Cards -->
+                    <div class="bottom-grid-layout mt-6">
+                        <!-- Left Panel: Recent Activity Feed -->
+                        <div class="card">
+                            <div class="card-header-flex">
+                                <div class="card-header-left">
+                                    <h3>Recent Clinical Activity</h3>
+                                </div>
+                            </div>
+                            <div class="list-container mt-4" id="dashboard-activity-list">
+                                <!-- Populated dynamically by app.js -->
+                                <div class="text-center py-4 text-secondary">Loading activity feed...</div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Critical Inventory & Quick Actions -->
+                        <div class="card">
+                            <div class="card-header-flex">
+                                <div class="card-header-left">
+                                    <h3>Critical Remedy Stock</h3>
+                                </div>
+                            </div>
+                            <div class="list-container mt-4" id="dashboard-low-stock-list">
+                                <!-- Populated dynamically by app.js -->
+                                <div class="text-center py-4 text-secondary">Loading critical remedies...</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. APPOINTMENTS Tab Panel -->
+                <section id="panel-appointments" class="tab-panel">
+                    <div class="bottom-grid-layout">
+                        <!-- Left: Schedule Appointment Form -->
+                        <div class="card">
+                            <div class="card-header-flex">
+                                <div class="card-header-left">
+                                    <h3>Schedule New Appointment</h3>
+                                    <p class="text-secondary text-sm mt-1">Book consultations for registered profiles</p>
+                                </div>
+                            </div>
+                            <form id="form-schedule-appointment" class="mt-4">
+                                <div class="form-group">
+                                    <label for="appt-patient-id" class="required">Select Patient</label>
+                                    <select id="appt-patient-id" required>
+                                        <option value="" disabled selected>-- Select a registered patient --</option>
+                                    </select>
+                                </div>
+                                <div class="form-grid mt-4">
+                                    <div class="form-group">
+                                        <label for="appt-date" class="required">Appointment Date</label>
+                                        <input type="date" id="appt-date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="appt-time" class="required">Time Slot</label>
+                                        <select id="appt-time" required>
+                                            <option value="10:00 AM">10:00 AM</option>
+                                            <option value="10:30 AM">10:30 AM</option>
+                                            <option value="11:00 AM">11:00 AM</option>
+                                            <option value="11:30 AM">11:30 AM</option>
+                                            <option value="12:00 PM">12:00 PM</option>
+                                            <option value="02:30 PM">02:30 PM</option>
+                                            <option value="03:00 PM">03:00 PM</option>
+                                            <option value="03:30 PM">03:30 PM</option>
+                                            <option value="04:00 PM">04:00 PM</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group mt-4">
+                                    <label for="appt-purpose">Purpose of Visit</label>
+                                    <input type="text" id="appt-purpose" placeholder="e.g. Skin consult, migraine review" value="Follow-up Consultation">
+                                </div>
+                                <div class="form-actions-dribbble mt-6">
+                                    <button type="submit" class="btn btn-primary">Book Appointment</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Right: Upcoming Consultations List -->
+                        <div class="card">
+                            <div class="card-header-flex">
+                                <div class="card-header-left">
+                                    <h3>Upcoming Consultations Calendar</h3>
+                                    <p class="text-secondary text-sm mt-1">Review next booked clinical slots</p>
+                                </div>
+                            </div>
+                            <div class="list-container mt-4" id="appointments-upcoming-list">
+                                <!-- Populated dynamically by app.js -->
+                                <div class="text-center py-4 text-secondary">No appointments scheduled today.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. PATIENTS Tab Panel -->
+                <section id="panel-patients" class="tab-panel">
+                    <div class="bottom-grid-layout">
+                        <!-- Left: Demographic Inspector Card -->
+                        <div class="card">
+                            <div class="card-header-flex">
+                                <div class="card-header-left">
+                                    <h3>Patient Demographic Profile</h3>
+                                </div>
+                            </div>
+                            <div class="profile-summary-box mt-4" id="patient-details-inspector">
+                                <div class="text-center py-8 text-secondary">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.5rem;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                    Select a patient from the active lookup list on the right to inspect their complete demographics.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Active Patient Table List -->
+                        <div class="card">
+                            <div class="card-toolbar" style="margin-bottom: 1rem; padding-bottom: 0;">
+                                <div class="search-input w-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-secondary);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    <input type="text" id="patients-panel-lookup-input" placeholder="Type name or phone to filter active registry..." style="padding-left: 2.25rem;">
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Patient Name</th>
+                                            <th>Gender</th>
+                                            <th>Age</th>
+                                            <th>Contact Number</th>
+                                            <th style="width: 80px;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="patients-panel-table-body">
+                                        <!-- Loaded dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. MEDICINE INVENTORY Tab Panel (Unified Mockup display) -->
+                <section id="panel-inventory" class="tab-panel active">
+                    <!-- Top Widget: Medicine Inventory Tracker -->
+                    <div class="card inventory-tracker-card">
+                        <div class="card-header-flex">
+                            <div class="card-header-left">
+                                <h3>Medicine Inventory Tracker</h3>
+                            </div>
+                            <div class="card-header-right">
+                                <div class="pill-dropdown">
+                                    <span>Oct 2023 - Oct 2024</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </div>
+                                <button class="btn btn-primary" id="btn-add-medicine-inventory">
+                                    <span>Add Medicine</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Elegant Inventory Table -->
+                        <div class="table-responsive mt-4">
+                            <table class="data-table tracking-table" id="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;"><input type="checkbox" class="dribbble-checkbox"></th>
+                                        <th>Medicine Name</th>
+                                        <th>Potency</th>
+                                        <th>Category</th>
+                                        <th>Stock Level</th>
+                                        <th>Expiry Date</th>
+                                        <th>Price per Unit</th>
+                                        <th>Status</th>
+                                        <th style="width: 50px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-table-body">
+                                    <tr>
+                                        <td colspan="9" class="text-center text-secondary py-8">Fetching remedy database...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row Widgets (Patient Visits Timeline + Central Form) -->
+                    <div class="bottom-grid-layout mt-6">
+                        <!-- Left Panel: Patient Visit Records Chronological Timeline -->
+                        <div class="card patient-records-card">
+                            <div class="card-header-flex">
+                                <div class="card-header-left">
+                                    <h3>Patient Visit Records</h3>
+                                </div>
+                                <div class="card-header-right">
+                                    <div class="pill-dropdown">
+                                        <span>Last 1 year</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-empty-state" id="timeline-empty-state">
+                                <div class="empty-icon-circle">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                </div>
+                                <h4>No Patient Selected</h4>
+                                <p>Search and select a patient from the top search bar to view their chronological 1-year treatment timeline and previous prescriptions.</p>
+                            </div>
+
+                            <!-- Timeline nodes (rendered beautifully on select) -->
+                            <div class="vertical-timeline-mockup mt-4 hidden" id="patient-timeline-nodes">
+                                <!-- Timeline Nodes Loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: New Patient Data Entry Form -->
+                        <div class="card patient-entry-card">
+                            <div class="card-header-flex">
+                                <div class="card-header-left">
+                                    <h3>New Patient Data Entry Form</h3>
+                                </div>
+                                <div class="card-header-right">
+                                    <span class="text-secondary text-sm mr-2">Last 1 year</span>
+                                    <div class="pill-dropdown">
+                                        <span>Oct 2023 - Oct 2024</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dual column entry form -->
+                            <form id="form-register-patient-dribbble" class="mt-4">
+                                <div class="dribbble-form-grid">
+                                    <!-- Left Column -->
+                                    <div class="dribbble-form-col">
+                                        <div class="form-group">
+                                            <label for="db-patient-name" class="required">Patient Name</label>
+                                            <input type="text" id="db-patient-name" placeholder="Patient Name" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="db-patient-dob" class="required">DOB</label>
+                                            <input type="date" id="db-patient-dob" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="db-patient-gender" class="required">Gender</label>
+                                            <select id="db-patient-gender" required>
+                                                <option value="" disabled>Select Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female" selected>Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="db-patient-contact" class="required">Contact</label>
+                                            <input type="tel" id="db-patient-contact" placeholder="Phone Number" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="db-patient-rx">Initial Prescription</label>
+                                            <input type="text" id="db-patient-rx" placeholder="Initial remedy (e.g. Arnica 200C)">
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Column -->
+                                    <div class="dribbble-form-col">
+                                        <div class="form-group">
+                                            <label for="db-patient-sympont">Sympont</label>
+                                            <input type="text" id="db-patient-sympont" placeholder="e.g. Acid, salt cravings, or temperament">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="db-patient-symptoms" class="required">Symptoms</label>
+                                            <textarea id="db-patient-symptoms" rows="2" placeholder="Detail any physical complaints or modalities..." required></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="db-patient-diagnosis">Diagnosis</label>
+                                            <textarea id="db-patient-diagnosis" rows="2" placeholder="Homeopathic state or clinical diagnosis..."></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="db-patient-remarks">Remarks</label>
+                                            <textarea id="db-patient-remarks" rows="2" placeholder="Remarks & doctor general prognosis notes..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions-dribbble mt-4">
+                                    <button type="submit" class="btn btn-primary" id="btn-save-patient-dribbble">Save Patient</button>
+                                    <button type="button" class="btn btn-outline" id="btn-cancel-patient-dribbble">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. PATIENT RECORDS (Visits selector timeline explorer) Tab Panel -->
+                <section id="panel-visits" class="tab-panel">
+                    <div class="bottom-grid-layout">
+                        <!-- Left: Searchable sidebar list of patients -->
+                        <div class="card">
+                            <div class="card-toolbar" style="margin-bottom: 1rem; padding-bottom: 0;">
+                                <div class="search-input w-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-secondary);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    <input type="text" id="records-panel-sidebar-search" placeholder="Type name to filter..." style="padding-left: 2.25rem;">
+                                </div>
+                            </div>
+                            <div class="list-container mt-2" id="records-panel-sidebar-list" style="max-height: 480px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.35rem;">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Right: Detailed Speeh Bubble timeline for selected patient -->
+                        <div class="card">
+                            <div class="card-header-flex">
+                                <div class="card-header-left">
+                                    <h3 id="records-panel-timeline-title">Treatment Journal</h3>
+                                    <p class="text-secondary text-sm mt-1" id="records-panel-timeline-subtitle">Chronological clinical log history</p>
+                                </div>
+                            </div>
+                            
+                            <div class="vertical-timeline-mockup mt-4 hidden" id="records-panel-timeline-nodes">
+                                <!-- Dynamically loaded timeline elements -->
+                            </div>
+                            
+                            <div class="timeline-empty-state" id="records-panel-timeline-empty">
+                                <div class="empty-icon-circle">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                </div>
+                                <h4>No Profile Selected</h4>
+                                <p>Select a patient from the list on the left to compile their clinical visit records and prescription logs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. REPORTS Tab Panel (Clinical Analytics) -->
+                <section id="panel-reports" class="tab-panel">
+                    <div class="bottom-grid-layout">
+                        <!-- Left Panel: Remedy Affinities -->
+                        <div class="card">
+                            <div class="card-header-flex">
+                                <div class="card-header-left">
+                                    <h3>Clinical Remedy Source Analytics</h3>
+                                    <p class="text-secondary text-sm mt-1">Dispensing distribution across source kingdoms</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Remedy affinity bars -->
+                            <div class="list-container mt-4">
+                                <div class="py-2">
+                                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem;">
+                                        <span>Plant Kingdom (e.g. Arnica, Nux)</span>
+                                        <span>62% Affinity</span>
+                                    </div>
+                                    <div class="stock-progress-bar w-full" style="height: 10px;">
+                                        <div class="stock-progress-fill" style="width: 62%; background-color: var(--primary);"></div>
+                                    </div>
+                                </div>
+                                <div class="py-2">
+                                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem;">
+                                        <span>Mineral Kingdom (e.g. Arsenicum, Sulphur)</span>
+                                        <span>28% Affinity</span>
+                                    </div>
+                                    <div class="stock-progress-bar w-full" style="height: 10px;">
+                                        <div class="stock-progress-fill" style="width: 28%; background-color: #a855f7;"></div>
+                                    </div>
+                                </div>
+                                <div class="py-2">
+                                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem;">
+                                        <span>Animal Kingdom (e.g. Lachesis, Calc-Carb)</span>
+                                        <span>8% Affinity</span>
+                                    </div>
+                                    <div class="stock-progress-bar w-full" style="height: 10px;">
+                                        <div class="stock-progress-fill" style="width: 8%; background-color: #10b981;"></div>
+                                    </div>
+                                </div>
+                                <div class="py-2">
+                                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem;">
+                                        <span>Nosodes / Biotherapeutics</span>
+                                        <span>2% Affinity</span>
+                                    </div>
+                                    <div class="stock-progress-bar w-full" style="height: 10px;">
+                                        <div class="stock-progress-fill" style="width: 2%; background-color: #f59e0b;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Monthly Consult Chart -->
+                        <div class="card">
+                            <div class="card-header-flex">
+                                <div class="card-header-left">
+                                    <h3>Annual Consult Frequency</h3>
+                                    <p class="text-secondary text-sm mt-1">Longitudinal monthly case load distribution</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Monthly bars simulated with flex indicators -->
+                            <div style="display: flex; align-items: flex-end; justify-content: space-between; height: 180px; margin-top: 2rem; padding: 0 1rem; border-bottom: 1px solid var(--border);">
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 30px;">
+                                    <div style="background-color: var(--primary-light); width: 12px; height: 60px; border-radius: 99px 99px 0 0;"></div>
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-secondary);">Dec</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 30px;">
+                                    <div style="background-color: var(--primary-light); width: 12px; height: 95px; border-radius: 99px 99px 0 0;"></div>
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-secondary);">Jan</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 30px;">
+                                    <div style="background-color: var(--primary-light); width: 12px; height: 75px; border-radius: 99px 99px 0 0;"></div>
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-secondary);">Feb</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 30px;">
+                                    <div style="background-color: var(--primary-light); width: 12px; height: 110px; border-radius: 99px 99px 0 0;"></div>
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-secondary);">Mar</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 30px;">
+                                    <div style="background-color: var(--primary-light); width: 12px; height: 140px; border-radius: 99px 99px 0 0;"></div>
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-secondary);">Apr</span>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 30px;">
+                                    <div style="background-color: var(--primary); width: 12px; height: 160px; border-radius: 99px 99px 0 0;"></div>
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--primary);">May</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. SETTINGS Tab Panel -->
+                <section id="panel-settings" class="tab-panel">
+                    <div class="card" style="max-width: 720px; margin: 0 auto;">
+                        <div class="card-header-flex">
+                            <div class="card-header-left">
+                                <h3>Practice & System Configuration</h3>
+                                <p class="text-secondary text-sm mt-1">Configure practice details, remedy potencies, and alarm parameters</p>
+                            </div>
+                        </div>
+                        
+                        <form id="form-settings-clinic" class="mt-4">
+                            <div class="dribbble-form-grid">
+                                <div class="dribbble-form-col">
+                                    <div class="form-group">
+                                        <label for="set-doc-name" class="required">Chief Homoeopath Name</label>
+                                        <input type="text" id="set-doc-name" value="Dr. Muhammad Ammar Chawala" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="set-clinic-name" class="required">Clinic Name</label>
+                                        <input type="text" id="set-clinic-name" value="Homeopathy Clinic" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="set-clinic-specialty">Specialty / Title</label>
+                                        <input type="text" id="set-clinic-specialty" value="Homeopathy Chief Specialty Care">
+                                    </div>
+                                </div>
+                                <div class="dribbble-form-col">
+                                    <div class="form-group">
+                                        <label for="set-clinic-phone" class="required">Contact Number</label>
+                                        <input type="text" id="set-clinic-phone" value="+92 321 4567890" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="set-default-potency">Default Remedy Potency</label>
+                                        <select id="set-default-potency">
+                                            <option value="30C">30C</option>
+                                            <option value="200C" selected>200C</option>
+                                            <option value="1M">1M</option>
+                                            <option value="Q">Q (Mother Tincture)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="set-alert-threshold">Inventory Low Stock Alert Level</label>
+                                        <input type="number" id="set-alert-threshold" value="15" min="1">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mt-4">
+                                <label for="set-clinic-address">Practice Residential Address</label>
+                                <input type="text" id="set-clinic-address" value="Defence Phase 5, Karachi">
+                            </div>
+                            
+                            <div class="form-actions-dribbble mt-6">
+                                <button type="submit" class="btn btn-primary">Save Configurations</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+            
+            <!-- Subtle Footer -->
+            <footer class="app-footer">
+                <p>Dr. Muhammad Ammar Chawala Homeopathy Clinic Dashboard &copy; 2026. All rights reserved.</p>
+                <p class="designer-tag">Designed: The Digital Lab AK</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- MODAL: ADD MEDICINE INVENTORY -->
+    <div class="modal-backdrop hidden" id="modal-add-medicine">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Add Remedy to Inventory</h3>
+                <button class="modal-close" id="btn-close-med-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="form-add-medicine">
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="med-name" class="required">Medicine Name</label>
+                            <input type="text" id="med-name" placeholder="e.g., Nux Vomica" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="med-potency" class="required">Potency</label>
+                            <input type="text" id="med-potency" placeholder="e.g., 200C, 30C, 1M, Q" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="med-category">Category / Source</label>
+                            <select id="med-category">
+                                <option value="Plant">Plant Kingdom</option>
+                                <option value="Mineral">Mineral Kingdom</option>
+                                <option value="Animal">Animal Kingdom</option>
+                                <option value="Nosode">Nosode / Disease Substance</option>
+                                <option value="Imponderabilia">Imponderabilia</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="med-stock" class="required">Initial Stock Level</label>
+                            <input type="number" id="med-stock" min="0" value="10" required>
+                        </div>
+                        <div class="form-group col-span-2">
+                            <label for="med-description">Therapeutic Indications / Notes</label>
+                            <textarea id="med-description" rows="3" placeholder="Summary of primary affinities, modalities, and organotropism..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="btn-cancel-med">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Remedy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: SAVE VISIT / RECORD CONSULTATION (Triggered by timeline add button) -->
+    <div class="modal-backdrop hidden" id="modal-log-visit">
+        <div class="modal-container modal-lg">
+            <div class="modal-header">
+                <h3>Record Patient Consultation</h3>
+                <button class="modal-close" id="btn-close-visit-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="form-log-visit">
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-group col-span-2">
+                            <label for="visit-patient-id" class="required">Patient Profile</label>
+                            <select id="visit-patient-id" required>
+                                <option value="" disabled selected>-- Select a registered patient --</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-span-2">
+                            <label for="visit-date" class="required">Consultation Date</label>
+                            <input type="date" id="visit-date" required>
+                        </div>
+                        <div class="form-group col-span-2">
+                            <label for="visit-symptoms" class="required">Presenting Symptoms & Modalities</label>
+                            <textarea id="visit-symptoms" rows="3" placeholder="Detail active complaints, cravings, thermal sensitivities..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="visit-diagnosis">Remedy / Clinical Diagnosis</label>
+                            <input type="text" id="visit-diagnosis" placeholder="e.g., Chronic Migraine (Nat-Mur)">
+                        </div>
+                        <div class="form-group">
+                            <label for="visit-notes">Doctor observations & Prognosis</label>
+                            <input type="text" id="visit-notes" placeholder="e.g., Highly stabilized constitutional energy.">
+                        </div>
+                    </div>
+
+                    <!-- Prescription Box -->
+                    <div class="prescription-builder-container mt-6">
+                        <div class="builder-header">
+                            <h4>Prescribed Homeopathic Remedies</h4>
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-add-prescription-row">
+                                <span>Add Remedy Row</span>
+                            </button>
+                        </div>
+                        
+                        <div class="prescription-rows-header mt-2">
+                            <div>Remedy & Potency</div>
+                            <div>Dosage</div>
+                            <div>Frequency</div>
+                            <div>Duration</div>
+                            <div style="width: 40px;"></div>
+                        </div>
+
+                        <div id="prescription-rows-container">
+                            <!-- Populated dynamically by app.js -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="btn-cancel-visit">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Consultation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Toast Component -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main Client Application Code -->
+    <script src="app.js"></script>
+</body>
+</html>
